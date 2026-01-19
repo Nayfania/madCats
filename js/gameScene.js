@@ -161,28 +161,10 @@ class Game extends Phaser.Scene {
     }
 
     update(time, delta) {
+        this.player.update(time, delta);
         this.player.get().setVelocity(0);
 
         this.player.playerMovement();
-
-        if (this.input.activePointer.isDown && time > (this.lastFired + Player.attackSpeed())) {
-            const bullet = this.bullets.get();
-            if (bullet) {
-                this.lastFired = time;
-                bullet.hit = false;
-                if (this.player.get().flipX) {
-                    bullet.setPosition(this.player.get().x + 50, this.player.get().y - 5);
-                } else {
-                    bullet.setPosition(this.player.get().x - 55, this.player.get().y - 5);
-                }
-                bullet.setActive(true);
-                bullet.setVisible(true);
-                bullet.damage = this.player.get().damage;
-                const worldPoint = this.cameras.main.getWorldPoint(this.input.activePointer.x, this.input.activePointer.y);
-                this.physics.moveTo(bullet, worldPoint.x, worldPoint.y, Bullet.speed);
-                bullet.rotation = Math.atan2(this.player.get().y - worldPoint.y, this.player.get().x - worldPoint.x);
-            }
-        }
 
         this.enemies.children.each(function (enemy) {
             if (this.spawn.movable) {

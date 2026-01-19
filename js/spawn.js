@@ -14,7 +14,7 @@ class Spawn {
         {name: 'rat5', quantity: 50, pack: 10, health: 50, damage: 10, experience: 3},
     ];
 
-    static speed = Phaser.Math.GetSpeed(10000, 1) * 10;
+    static speed = Phaser.Math.GetSpeed(10000, 1) * 2;
 
     movable = true;
 

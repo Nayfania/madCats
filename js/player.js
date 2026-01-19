@@ -42,6 +42,69 @@ class Player {
     constructor(scene, heart) {
         this.scene = scene.scene;
         this.heart = heart;
+
+        this.attackSpeed = 1000; // Пауза между атаками в миллисекундах (1 секунда)
+        this.lastAttackTime = 0;
+        this.attackRange = 400;  // Радиус, в котором игрок "видит" врагов
+    }
+
+    update(time, delta) {
+        // Проверяем, пришло ли время атаковать
+        if (time > this.lastAttackTime + this.attackSpeed) {
+
+            const target = this.getClosestEnemy();
+            if (target) {
+                this.shoot(target);
+                this.lastAttackTime = time;
+            }
+        }
+    }
+
+    getClosestEnemy() {
+        const enemies = this.scene.enemies.getChildren();
+        let closestEnemy = null;
+        let minDistance = this.attackRange;
+
+        enemies.forEach(enemy => {
+            if (enemy.active) {
+                const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, enemy.x, enemy.y);
+                if (dist < minDistance) {
+                    minDistance = dist;
+                    closestEnemy = enemy;
+                }
+            }
+        });
+
+        return closestEnemy;
+    }
+
+    shoot(target) {
+        const bullet = this.scene.bullets.get(this.player.x, this.player.y, 'bullet');
+
+        if (bullet) {
+            bullet.setActive(true).setVisible(true);
+
+            // 3. Важнейшая часть: сброс физического тела в текущую позицию игрока
+            // Это гарантирует, что старая скорость занулена, а новая применится правильно
+            bullet.body.reset(this.player.x, this.player.y);
+
+            const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, target.x, target.y);
+
+            // Вектор скорости (сила 400-600 обычно норма для снаряда)
+            this.scene.physics.velocityFromRotation(angle, 500, bullet.body.velocity);
+
+            bullet.rotation = Math.atan2(this.player.y - target.y, this.player.x - target.x);
+            if (this.player.flipX) {
+                bullet.setPosition(this.player.x + 50, this.player.y - 5);
+            } else {
+                bullet.setPosition(this.player.x - 55, this.player.y - 5);
+            }
+
+            bullet.body.setCollideWorldBounds(false); // Опционально: чтобы пуля не летела бесконечно
+
+            bullet.damage = Player.damage();
+            bullet.hit = false;
+        }
     }
 
     static addHealth(value) {
