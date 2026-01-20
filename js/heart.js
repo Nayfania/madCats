@@ -1,4 +1,6 @@
-class Heart {
+import Player from "./player.js";
+
+export default class Heart {
     heart;
     health;
     overlay;

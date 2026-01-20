@@ -1,4 +1,4 @@
-class Village extends Phaser.Scene {
+export default class Village extends Phaser.Scene {
     constructor() {
         super({
             key: 'VillageScene',

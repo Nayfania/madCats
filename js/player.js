@@ -1,4 +1,7 @@
-class Player {
+import SkillManager from './skillManager.js';
+import HealLvlUp from "./achieves/healLvlUp.js";
+
+export default class Player {
     scene;
     player;
     isRunning = false;
@@ -331,7 +334,7 @@ class Player {
             align: {},
             space: {left: 20, right: 20, top: 20, bottom: 20, icon: 10, bar: 10},
             levelCounter: {
-                table: [0, 0, 10, 20, 30, 40, 50, 60, 70, 90, 100],
+                table: [0, 0, 1, 20, 30, 40, 50, 60, 70, 90, 100],
                 maxLevel: 10,
                 exp: 0,
             },
@@ -363,7 +366,10 @@ class Player {
 
                     this.animateLvlUp();
 
-                    game.scene.switch('GameScene', 'MenuScene');
+                    this.scene.physics.pause();
+                    game.scene.pause();
+
+                    game.scene.switch('GameScene', 'UpgradeScene');
                 }
             }, this);
     }

@@ -1,4 +1,7 @@
-class Menu extends Phaser.Scene {
+import Player from './player.js';
+import SkillManager from './skillManager.js';
+
+export default class Menu extends Phaser.Scene {
 
     cat;
 

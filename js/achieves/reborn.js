@@ -1,4 +1,6 @@
-class Reborn {
+import Player from "../player.js";
+
+export default class Reborn {
     static completed = false;
     static activated = false;
 
@@ -13,8 +15,8 @@ class Reborn {
     }
 
     create() {
-        const x = game.config.width / 2 + 100;
-        const y = game.config.height - 700;
+        const x = window.game.config.width / 2 + 100;
+        const y = window.game.config.height - 700;
         this.icon = this.scene.add.image(x, y, 'reborn').setInteractive();
 
         if (Reborn.activated) {
@@ -40,7 +42,7 @@ class Reborn {
             if (Player.level >= 1) {
                 Reborn.completed = true;
 
-                const text = scene.add.text(game.config.width / 2 - 200, game.config.height / 2 - 350, 'Congratulations! Reborn is unlocked!', {
+                const text = scene.add.text(window.game.config.width / 2 - 200, window.game.config.height / 2 - 350, 'Congratulations! Reborn is unlocked!', {
                     fontSize: '25px',
                     fill: '#0def98'
                 });

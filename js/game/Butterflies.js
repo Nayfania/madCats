@@ -1,4 +1,7 @@
-class Butterflies {
+import Game from '../gameScene.js';
+import Player from "../player.js";
+
+export default class Butterflies {
     constructor(scene) {
         this.scene = scene;
         this.create();

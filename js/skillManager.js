@@ -1,4 +1,6 @@
-class SkillManager {
+import Player from "./player.js";
+
+export default class SkillManager {
     static size = 1;
     grid;
     static availableSkills;
@@ -91,6 +93,12 @@ class SkillManager {
         return skill;
     }
 
+    static getRandomSkills(count = 4) {
+        // Копируем массив, чтобы не испортить оригинал, и перемешиваем
+        const shuffled = [...SkillManager.skills].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, count);
+    }
+
     addPanel() {
         if (!Player.needToChooseSkill) {
             return;
@@ -122,7 +130,7 @@ class SkillManager {
                 skillButton.on('pointerdown', function () {
                     if (Player.needToChooseSkill) {
                         Player.needToChooseSkill = false;
-                        Player.addSkill(skill)
+                        Player.addSkill(skill);
                         skill.apply(scene);
                         skill.lvl++;
                         scene.updatePoints();

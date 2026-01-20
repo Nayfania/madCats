@@ -1,4 +1,6 @@
-class HealLvlUp {
+import Player from "../player.js";
+
+export default class HealLvlUp {
     static completed = false;
     static activated = false;
 

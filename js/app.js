@@ -1,4 +1,9 @@
-var game = new Phaser.Game({
+import UpgradeScene from './UpgradeScene.js';
+import Menu from './menuScene.js';
+import Game from './gameScene.js';
+import Village from './villageScene.js';
+
+window.game = new Phaser.Game({
     width: window.innerWidth,
     height: window.innerHeight,
     battleGround: {width: 1280 * 2, height: 1024 * 2},
@@ -14,6 +19,7 @@ var game = new Phaser.Game({
     scene: [
         Menu,
         Game,
-        Village
+        Village,
+        UpgradeScene
     ]
 });

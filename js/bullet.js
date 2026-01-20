@@ -1,4 +1,6 @@
-class Bullet extends Phaser.GameObjects.Image {
+import Game from './gameScene.js';
+
+export default class Bullet extends Phaser.GameObjects.Image {
     hit = false;
     static speed = Phaser.Math.GetSpeed(1000000, 1);
 

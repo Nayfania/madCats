@@ -1,4 +1,10 @@
-class Game extends Phaser.Scene {
+import Bullet from './bullet.js';
+import Reborn from './achieves/reborn.js';
+import Butterflies from './game/Butterflies.js';
+import Heart from './heart.js';
+import Player from "./player.js";
+
+export default class Game extends Phaser.Scene {
     player;
     enemies;
     timeline;
@@ -103,8 +109,9 @@ class Game extends Phaser.Scene {
             if (data === 'VillageScene') {
                 this.scene.restart();
                 Player.reset();
-                console.log(Player.strength);
             }
+            this.scene.resume();
+            this.physics.resume();
             this.heart.update();
         });
 
