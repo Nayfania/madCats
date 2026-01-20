@@ -6,7 +6,7 @@ class Spawn {
 
     spawnNumber = 0;
     spawns = [
-        {name: 'rat', quantity: 50, pack: 10, health: 1, damage: 20, experience: 1},
+        {name: 'rat', quantity: 50, pack: 10, health: 10, damage: 20, experience: 1},
         {name: 'boss', quantity: 1, pack: 1, health: 300, damage: 50, experience: 10},
         {name: 'rat2', quantity: 50, pack: 10, health: 30, damage: 7, experience: 2},
         {name: 'rat3', quantity: 50, pack: 10, health: 50, damage: 10, experience: 3},
@@ -39,6 +39,8 @@ class Spawn {
             spawn.quantity--;
 
             const enemy = this.scene.physics.add.image(this.getRandomX(), this.getRandomY(), spawn.name);
+            enemy.setScale(0.5);
+            enemy.body.updateFromGameObject();
             enemy.fullHealth = spawn.health;
             enemy.health = spawn.health;
             enemy.damage = spawn.damage;

@@ -16,11 +16,25 @@ class Menu extends Phaser.Scene {
     agility;
 
     constructor() {
-        super({key: 'MenuScene'});
+        super({
+            key: 'MenuScene',
+            pack: {
+                files: [{
+                    type: 'plugin',
+                    key: 'rexscripttagloaderplugin',
+                    url: '/dist/rexscripttagloaderplugin.js',
+                    start: true
+                }]
+            }
+        });
     }
 
     preload() {
         this.load.scenePlugin('rexuiplugin', '/dist/rexuiplugin.js', 'rexUI', 'rexUI');
+        this.plugins.get('rexscripttagloaderplugin').addToScene(this);
+
+        this.load.rexScriptTag('js/player.js');
+        this.load.rexScriptTag('js/skillManager.js');
 
         this.load.spritesheet('player', 'img/cat.png', {frameWidth: 117, frameHeight: 147});
         this.load.spritesheet('player2', 'img/cat2.png', {frameWidth: 117, frameHeight: 147});
@@ -33,7 +47,7 @@ class Menu extends Phaser.Scene {
         this.load.image('vitality', 'img/vitality.png');
         this.load.image('dexterity', 'img/dexterity.png');
         this.load.image('logo', 'img/logo.jpg');
-        this.load.image('coin', 'img/coin.jpg');
+        this.load.image('coin', 'img/coin.png');
         this.load.spritesheet('paw', 'img/paw.png', {frameWidth: 50, frameHeight: 64});
 
         this.load.image('fatty', 'img/icons/fatty.png');
@@ -86,6 +100,7 @@ class Menu extends Phaser.Scene {
 
         this.skillManager = new SkillManager(this);
         this.addSkillPanel();
+        this.addStartButton();
     }
 
     updatePoints() {
@@ -104,15 +119,11 @@ class Menu extends Phaser.Scene {
     }
 
     switchScene() {
-        this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER).on('down', function (event) {
-            if (!Player.needToChooseSkill) {
-                game.scene.switch('MenuScene', 'GameScene');
-            }
-        });
-
-        this.events.on('sleep', () => {
-            console.log('MenuScene slept');
-        });
+        // this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER).on('down', function (event) {
+        //     if (!Player.needToChooseSkill) {
+        //         game.scene.switch('MenuScene', 'GameScene');
+        //     }
+        // });
 
         this.events.on('wake', () => {
             console.log('MenuScene wake');
@@ -228,5 +239,25 @@ class Menu extends Phaser.Scene {
     addSkillPanel() {
         this.skillManager.addPanel();
         this.skillManager.addIcons();
+    }
+
+    addStartButton() {
+        const startButton = this.add.text(this.sys.game.canvas.width / 2, 600, '> START GAME <', {
+            fontSize: '32px',
+            fill: '#f00',
+            stroke: '#fff',
+            strokeThickness: 5,
+            shadow: {offsetX: 2, offsetY: 2, stroke: true},
+        })
+            .setOrigin(0.5)
+            .setInteractive({ useHandCursor: true }); // Делаем текст кликабельным
+
+        startButton.on('pointerover', () => startButton.setStyle({ shadow: {stroke: false}}));
+        startButton.on('pointerout', () => startButton.setStyle({ shadow: {stroke: true}}));
+
+        // Переход в игру при клике
+        startButton.on('pointerdown', () => {
+            this.scene.start('GameScene'); // Переключаемся на игровую сцену
+        });
     }
 }

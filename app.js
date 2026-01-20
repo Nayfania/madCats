@@ -12,8 +12,8 @@ var game = new Phaser.Game({
     },
     transparent: true,
     scene: [
-        Game,
         Menu,
+        Game,
         Village
     ]
 });

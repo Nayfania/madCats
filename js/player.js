@@ -260,6 +260,7 @@ class Player {
 
         this.player = this.scene.physics.add.sprite(this.scene.sys.game.canvas.width / 2, this.scene.sys.game.canvas.height / 2);
         this.player.preFX.addGlow();
+        this.player.setScale(0.5);
 
         this.player.on(Phaser.Animations.Events.ANIMATION_COMPLETE, function () {
             this.isRunning = false;
