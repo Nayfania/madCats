@@ -3,13 +3,13 @@ class HealthBar extends Phaser.GameObjects.Graphics {
     constructor(scene, gameObject) {
         super(scene);
         this.gameObject = gameObject;
-        this.x = this.gameObject.x - (this.gameObject.width / 2);
-        this.y = this.gameObject.y - (this.gameObject.height / 2);
+        this.x = this.gameObject.x - (this.gameObject.displayWidth / 2);
+        this.y = this.gameObject.y - (this.gameObject.displayHeight / 2);
         this.scene = scene;
         this.options = {
-            x: -80,
-            y: -100,
-            width: 130,
+            x: 0 - (this.gameObject.displayWidth / 2),
+            y: 0 - (this.gameObject.displayHeight / 1.5),
+            width: this.gameObject.displayWidth,
             height: 10,
             foreground: 0x8fff00,
             background: 0x000000,
