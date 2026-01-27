@@ -6,12 +6,15 @@ export default class UpgradeScene extends Phaser.Scene {
         super({ key: 'UpgradeScene' });
     }
 
+    preload() {
+        this.load.scenePlugin('rexuiplugin', '/dist/rexuiplugin.js', 'rexUI', 'rexUI');
+        this.plugins.get('rexscripttagloaderplugin').addToScene(this);
+    }
+
     create() {
         const { width, height } = this.scale;
 
         const skills = SkillManager.getRandomSkills(4);
-
-        // this.add.rectangle(0, height / 4, width, height / 2, 0x000000).setOrigin(0);
 
         this.add.text(width / 2, 80, 'LEVEL UP!', {
             fontSize: '48px',
@@ -31,8 +34,8 @@ export default class UpgradeScene extends Phaser.Scene {
     createCard(x, y, skill) {
         const card = this.add.container(x, y);
 
-        const bg = this.add.rectangle(0, 0, 160, 280, 0xffffff)
-            .setStrokeStyle(3, 0x000000)
+        const bg = this.scene.scene.rexUI.add.roundRectangle(0, 0, 160, 280, 10)
+            .setStrokeStyle(3, 0xff0000)
             .setInteractive({ useHandCursor: true });
 
         const icon = this.add.image(0, -60, skill.icon).setScale(2);
@@ -65,11 +68,11 @@ export default class UpgradeScene extends Phaser.Scene {
         });
 
         bg.on('pointerover', () => {
-            bg.setStrokeStyle(4, 0xffd700);
+            bg.setStrokeStyle(4, 0x000000);
             card.setScale(1.05);
         });
         bg.on('pointerout', () => {
-            bg.setStrokeStyle(3, 0x000000);
+            bg.setStrokeStyle(3, 0xff0000);
             card.setScale(1);
         });
     }

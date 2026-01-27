@@ -1,4 +1,3 @@
-import SkillManager from './skillManager.js';
 import HealLvlUp from "./achieves/healLvlUp.js";
 
 export default class Player {

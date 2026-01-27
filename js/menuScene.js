@@ -1,5 +1,4 @@
 import Player from './player.js';
-import SkillManager from './skillManager.js';
 
 export default class Menu extends Phaser.Scene {
 
@@ -11,7 +10,6 @@ export default class Menu extends Phaser.Scene {
     attackSpeed;
     level;
     paws = [];
-    skillManager;
 
     strength;
     vitality;
@@ -37,7 +35,6 @@ export default class Menu extends Phaser.Scene {
         this.plugins.get('rexscripttagloaderplugin').addToScene(this);
 
         this.load.rexScriptTag('js/player.js');
-        this.load.rexScriptTag('js/skillManager.js');
 
         this.load.spritesheet('player', 'img/cat.png', {frameWidth: 117, frameHeight: 147});
         this.load.spritesheet('player2', 'img/cat2.png', {frameWidth: 117, frameHeight: 147});
@@ -101,8 +98,6 @@ export default class Menu extends Phaser.Scene {
             strokeThickness: 3
         });
 
-        this.skillManager = new SkillManager(this);
-        this.addSkillPanel();
         this.addStartButton();
     }
 
@@ -131,7 +126,6 @@ export default class Menu extends Phaser.Scene {
         this.events.on('wake', () => {
             console.log('MenuScene wake');
             this.updatePoints();
-            this.addSkillPanel();
         });
     }
 
@@ -237,11 +231,6 @@ export default class Menu extends Phaser.Scene {
         this.paws.forEach(function (paw) {
             paw.visible = Player.coins > 0;
         });
-    }
-
-    addSkillPanel() {
-        this.skillManager.addPanel();
-        this.skillManager.addIcons();
     }
 
     addStartButton() {
