@@ -270,7 +270,7 @@ export default class Player {
 
     exp() {
         this.expBar = this.scene.rexUI.add.expBar({
-            width: 1000,
+            width: 750,
             background: this.scene.rexUI.add.roundRectangle(0, 0, 2, 2, 20, 0x4e342e),
             // icon: this.scene.add.rectangle(0, 0, 20, 20, 0x4e342e),
             nameText: this.scene.add.text(0, 0, 'LEVEL 1', {fontSize: 24}),
@@ -296,7 +296,8 @@ export default class Player {
         });
         this.expBar.setLevel(Player.level);
         this.expBar.setScrollFactor(0, 0);
-        this.expBar.setPosition(1000, 50)
+        this.expBar.setDepth(100); // выше врагов, их полосок здоровья и пуль
+        this.expBar.setPosition(this.scene.scale.width / 2, 50)
             .layout()
             .on('levelup.start', function (level, val) {
                 // console.log('levelup.start', level)
@@ -326,6 +327,14 @@ export default class Player {
                     game.scene.switch('GameScene', 'UpgradeScene');
                 }
             }, this);
+
+        // Держим полосу по центру при изменении размера окна
+        this.scene.scale.on('resize', this.centerExpBar, this);
+        this.scene.events.once('shutdown', () => this.scene.scale.off('resize', this.centerExpBar, this));
+    }
+
+    centerExpBar() {
+        this.expBar.setPosition(this.scene.scale.width / 2, 50).layout();
     }
 
     addExp(experience) {
