@@ -12,6 +12,7 @@ export default class Heart {
     addHeart() {
         this.heart = this.scene.add.image(0, 50, 'heart').setOrigin(0);
         this.heart.setScrollFactor(0, 0);
+        this.heart.setDepth(100);
         this.heart.mask = this.heart.createBitmapMask();
 
         this.health = this.scene.add.text(16, 16, 'Health: ' + Player.currentHealth, {
@@ -19,9 +20,10 @@ export default class Heart {
             fill: '#cb1414'
         });
         this.health.setScrollFactor(0, 0);
+        this.health.setDepth(100);
         this.health.setShadow(2, 2);
 
-        this.overlay = this.scene.add.graphics();
+        this.overlay = this.scene.add.graphics().setDepth(100);
     }
 
     update() {

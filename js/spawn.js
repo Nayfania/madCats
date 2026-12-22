@@ -30,6 +30,7 @@ export default class Spawn {
 
         this.enemiesText = this.scene.add.text(16, 350, 'Enemies: ', {fontSize: '32px', fill: '#cccccc'});
         this.enemiesText.setScrollFactor(0, 0);
+        this.enemiesText.setDepth(100);
         this.enemiesText.setShadow(2, 2);
 
         this.enemies = this.scene.physics.add.group();

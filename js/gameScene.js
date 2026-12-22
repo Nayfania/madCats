@@ -121,6 +121,7 @@ export default class Game extends Phaser.Scene {
 
         this.killed = this.add.text(16, 300, 'Killed: ' + Player.killed, {fontSize: '32px', fill: '#e0e0e0'});
         this.killed.setScrollFactor(0, 0);
+        this.killed.setDepth(100);
         this.killed.setShadow(2, 2);
 
         this.spawnButterFlies();
