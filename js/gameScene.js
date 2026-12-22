@@ -16,7 +16,7 @@ export default class Game extends Phaser.Scene {
     timeline;
     heart;
     invulnerableUntil = 0;
-    static waveDelay = 5000; // мс между пачками врагов и перед первой волной
+    static waveDelay = 10000; // мс между пачками врагов и перед первой волной
     static invulnerabilityTime = 1000; // мс без повторного урона после столкновения
     static battleGround = {width: 1280 * 2, height: 1024 * 2};
 
@@ -33,7 +33,7 @@ export default class Game extends Phaser.Scene {
         this.load.spritesheet('player2', 'img/cat2.png', {frameWidth: 117, frameHeight: 147});
         this.load.spritesheet('player_run', 'img/cat_run.png', {frameWidth: 117, frameHeight: 147});
         this.load.spritesheet('player_run2', 'img/cat_run2.png', {frameWidth: 117, frameHeight: 147});
-        this.load.spritesheet('satiety', 'img/satiety.png', {frameWidth: 201, frameHeight: 218});
+        // this.load.spritesheet('satiety', 'img/satiety.png', {frameWidth: 201, frameHeight: 218});
 
         this.load.image('bg', 'img/background.jpeg');
         this.load.image('rat', 'img/rat.png');

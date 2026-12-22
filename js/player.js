@@ -18,8 +18,6 @@ export default class Player {
     static maxHealth = 100;
     static currentHealth = 100;
 
-    satiety = 100; // 0 < 30 < 70 < 100 < 130 < 200
-    satietyIcon;
     static overate = false;
 
     static strength = 1; // Damage
@@ -250,8 +248,6 @@ export default class Player {
         this.player.setCircle(60);
 
         this.floatingNumbers = new FloatingNumbersPlugin(this.scene, Phaser.Plugins.BasePlugin);
-
-        this.satietyIcon = this.scene.add.image(1800, 110, 'satiety', 1).setScrollFactor(0, 0);
 
         this.regeneration();
     }
