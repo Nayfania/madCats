@@ -99,6 +99,7 @@ export default class Game extends Phaser.Scene {
         });
 
         this.player.exp();
+        this.createBlood();
 
         this.spawn = new Spawn(this.scene, this.player);
         // группа врагов одна на всю игру, поэтому столкновения подключаются один раз
@@ -140,6 +141,27 @@ export default class Game extends Phaser.Scene {
     addHeart() {
         this.heart = new Heart(this);
         this.heart.addHeart();
+    }
+
+    createBlood() {
+        // капля рисуется кодом, отдельная картинка не нужна
+        if (!this.textures.exists('blood')) {
+            const drop = this.make.graphics({add: false});
+            drop.fillStyle(0xffffff).fillCircle(5, 5, 5);
+            drop.generateTexture('blood', 10, 10);
+            drop.destroy();
+        }
+
+        this.blood = this.add.particles(0, 0, 'blood', {
+            tint: [0xd10000, 0x9b0000, 0xff1a1a],
+            speed: {min: 60, max: 260},
+            angle: {min: 0, max: 360},
+            scale: {start: 1, end: 0.2},
+            alpha: {start: 1, end: 0},
+            lifespan: {min: 200, max: 450},
+            gravityY: 400,
+            emitting: false
+        }).setDepth(50); // выше врагов, ниже интерфейса
     }
 
     announceWave() {
@@ -243,6 +265,9 @@ export default class Game extends Phaser.Scene {
             enemy.x = enemy.x <= this.player.get().x ? enemy.x - 100 : enemy.x + 100;
             enemy.y = enemy.y <= this.player.get().y ? enemy.y - 100 : enemy.y + 100;
         }
+
+        // брызги в точке попадания пули
+        this.blood.explode(14, bullet.x, bullet.y);
 
         (new Enemy(this.scene.scene, enemy)).takeDamage();
 
