@@ -16,6 +16,7 @@ export default class Game extends Phaser.Scene {
     timeline;
     heart;
     invulnerableUntil = 0;
+    static waveDelay = 5000; // мс между пачками врагов и перед первой волной
     static invulnerabilityTime = 1000; // мс без повторного урона после столкновения
     static battleGround = {width: 1280 * 2, height: 1024 * 2};
 
@@ -100,12 +101,16 @@ export default class Game extends Phaser.Scene {
         this.player.exp();
 
         this.spawn = new Spawn(this.scene, this.player);
-        let spawnEnemies = this.spawn.next();
-        this.physics.add.overlap(this.player.get(), spawnEnemies, this.damagePlayerByEnemy, null, this);
-        this.physics.add.overlap(this.bullets, spawnEnemies, this.damageEnemy, null, this);
-        this.enemies = spawnEnemies;
+        // группа врагов одна на всю игру, поэтому столкновения подключаются один раз
+        this.enemies = this.spawn.enemies;
+        this.physics.add.overlap(this.player.get(), this.enemies, this.damagePlayerByEnemy, null, this);
+        this.physics.add.overlap(this.bullets, this.enemies, this.damageEnemy, null, this);
+        this.spawn.enemiesCount();
+
+        // первые враги появляются на первом тике таймера, через waveDelay после оповещения
+        this.announceWave();
         this.timer = this.time.addEvent({
-            delay: 5000,
+            delay: Game.waveDelay,
             callbackScope: this,
             loop: true,
             callback: function () {
@@ -114,11 +119,14 @@ export default class Game extends Phaser.Scene {
                     return;
                 }
 
-                let spawnEnemies = this.spawn.next();
-                this.physics.add.overlap(this.player.get(), spawnEnemies, this.damagePlayerByEnemy, null, this);
-                this.physics.add.overlap(this.bullets, spawnEnemies, this.damageEnemy, null, this);
-                this.enemies = spawnEnemies;
-            }.bind(this)
+                const wave = this.spawn.spawnNumber;
+                this.spawn.next();
+
+                // текущая волна закончилась: предупреждаем о следующей за waveDelay до неё
+                if (this.spawn.spawnNumber !== wave && this.spawn.hasNext()) {
+                    this.announceWave();
+                }
+            }
         });
 
         this.killed = this.add.text(16, 300, 'Killed: ' + Player.killed, {fontSize: '32px', fill: '#e0e0e0'});
@@ -132,6 +140,24 @@ export default class Game extends Phaser.Scene {
     addHeart() {
         this.heart = new Heart(this);
         this.heart.addHeart();
+    }
+
+    announceWave() {
+        const text = this.add.text(this.scale.width / 2, this.scale.height / 3, 'Wave ' + (this.spawn.spawnNumber + 1), {
+            fontSize: '72px',
+            fill: '#ffffff',
+            stroke: '#000000',
+            strokeThickness: 8
+        }).setOrigin(0.5).setScrollFactor(0).setDepth(100).setAlpha(0);
+
+        this.tweens.add({
+            targets: text,
+            alpha: 1,
+            duration: 300,
+            hold: 2000,
+            yoyo: true,
+            onComplete: () => text.destroy()
+        });
     }
 
     spawnButterFlies() {
