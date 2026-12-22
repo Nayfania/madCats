@@ -185,7 +185,7 @@ export default class Game extends Phaser.Scene {
     spawnButterFlies() {
         this.butterflies = new Butterflies(this);
         this.time.addEvent({
-            delay: 5000,
+            delay: 30000,
             callbackScope: this,
             loop: true,
             callback: function () {
