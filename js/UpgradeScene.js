@@ -39,7 +39,7 @@ export default class UpgradeScene extends Phaser.Scene {
 
         const icon = this.add.image(0, -60, skill.icon).setScale(2);
 
-        const title = this.add.text(0, 20, skill.name, {
+        const title = this.add.text(0, 20, skill.title, {
             fontSize: '18px',
             color: '#ff0000',
             bold: true,

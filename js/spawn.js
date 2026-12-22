@@ -8,12 +8,12 @@ export default class Spawn {
 
     spawnNumber = 0;
     spawns = [
-        {name: 'rat', quantity: 10, pack: 10, health: 1, damage: 20, experience: 1},
-        {name: 'boss', quantity: 1, pack: 1, health: 300, damage: 50, experience: 10},
-        {name: 'rat2', quantity: 50, pack: 10, health: 30, damage: 7, experience: 2},
-        {name: 'rat3', quantity: 50, pack: 10, health: 50, damage: 10, experience: 3},
-        {name: 'rat4', quantity: 50, pack: 10, health: 50, damage: 10, experience: 3},
-        {name: 'rat5', quantity: 50, pack: 10, health: 50, damage: 10, experience: 3},
+        {name: 'rat', quantity: 10, pack: 5, health: 9, damage: 5, experience: 1},
+        {name: 'rat2', quantity: 30, pack: 5, health: 12, damage: 7, experience: 2},
+        {name: 'rat3', quantity: 30, pack: 5, health: 15, damage: 10, experience: 3},
+        {name: 'rat4', quantity: 30, pack: 5, health: 18, damage: 10, experience: 3},
+        {name: 'rat5', quantity: 30, pack: 5, health: 21, damage: 10, experience: 3},
+        {name: 'boss', quantity: 1, pack: 1, health: 100, damage: 50, experience: 10},
     ];
 
     static speed = Phaser.Math.GetSpeed(10000, 1) * 2;

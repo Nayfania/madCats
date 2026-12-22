@@ -17,8 +17,6 @@ export default class Player {
     satiety = 100; // 0 < 30 < 70 < 100 < 130 < 200
     satietyIcon;
     static overate = false;
-    static hungry = false;
-    static hungerDamage = 5;
 
     static strength = 1; // Damage
     static agility = 1; // Speed
@@ -127,46 +125,6 @@ export default class Player {
         }
 
         Player.currentHealth = Player.maxHealth;
-    }
-
-    hunger() {
-        let value = Player.hungerDamage;
-        if ((this.satiety - value) < 0) {
-            this.satiety = 0;
-        } else {
-            this.satiety -= value;
-        }
-
-        this.updateSatiety();
-    }
-
-    eat(value) {
-        this.satiety += value;
-        this.updateSatiety();
-    }
-
-    updateSatiety() {
-        if (this.satietyIcon !== undefined) {
-            this.satietyIcon.destroy();
-        }
-
-        if (this.satiety > 130) {
-            this.satietyIcon = this.scene.add.image(1800, 110, 'satiety', 0).setScrollFactor(0, 0);
-            Player.overate = true;
-            Player.hungry = false;
-        } else if (this.satiety > 70 && this.satiety <= 130) {
-            this.satietyIcon = this.scene.add.image(1800, 110, 'satiety', 1).setScrollFactor(0, 0);
-            Player.overate = false;
-            Player.hungry = false;
-        } else if (this.satiety > 30 && this.satiety <= 70) {
-            this.satietyIcon = this.scene.add.image(1800, 110, 'satiety', 2).setScrollFactor(0, 0);
-            Player.overate = false;
-            Player.hungry = false;
-        } else {
-            this.satietyIcon = this.scene.add.image(1800, 110, 'satiety', 3).setScrollFactor(0, 0);
-            Player.overate = false;
-            Player.hungry = true;
-        }
     }
 
     static damage() {
@@ -334,7 +292,7 @@ export default class Player {
             align: {},
             space: {left: 20, right: 20, top: 20, bottom: 20, icon: 10, bar: 10},
             levelCounter: {
-                table: [0, 0, 1, 20, 30, 40, 50, 60, 70, 90, 100],
+                table: [0, 0, 3, 9, 21, 35, 55, 90, 120, 150, 200],
                 maxLevel: 10,
                 exp: 0,
             },

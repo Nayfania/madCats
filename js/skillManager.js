@@ -7,24 +7,24 @@ export default class SkillManager {
     static skills = [{
         name: 'FATTY',
         title: 'Fatty',
-        description: '+50 HP -10 Speed',
+        description: '+50 HP',
         icon: 'fatty',
         lvl: 1,
         maxLVL: 5,
         apply: function (scene) {
             Player.addHealth(50);
-            Player.baseSpeed -= 10;
+            // Player.baseSpeed -= 10;
         }
     }, {
         name: 'STRONG_PAW',
         title: 'Strong Paw',
-        description: '+10 Damage -10 Attack Speed',
+        description: '+2 Damage',
         icon: 'strong_paw',
         lvl: 1,
         maxLVL: 5,
         apply: function (scene) {
-            Player.baseDamage += 10;
-            Player.baseAttackSpeed += 10;
+            Player.baseDamage += 2;
+            // Player.baseAttackSpeed += 10;
         }
     }, {
         name: 'SPRY',

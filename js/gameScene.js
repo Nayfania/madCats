@@ -107,10 +107,6 @@ export default class Game extends Phaser.Scene {
             callbackScope: this,
             loop: true,
             callback: function () {
-                this.player.hunger();
-                if (Player.hungry) {
-                    this.damagePlayer(Player.hungerDamage);
-                }
 
                 if (!this.spawn.hasNext()) {
                     return;
@@ -201,13 +197,6 @@ export default class Game extends Phaser.Scene {
             this.gameOver();
         }
 
-        // this.player.get().setTint(0xff0000);
-        // this.timeline.add({
-        //     in: 100, once: false, run: () => {
-        //         this.player.get().setTint();
-        //     }
-        // });
-
         this.cameras.main.shake(50, 0.005, true);
     }
 
@@ -251,27 +240,6 @@ export default class Game extends Phaser.Scene {
                     coinPickUp.active = false;
                 }, null, this);
             }
-
-            if ((Math.random() * 100) <= 5) {
-                const fish = this.physics.add.image(enemy.x, enemy.y, 'fish');
-                const fishPickUp = this.physics.add.overlap(fish, this.player.get(), function (fish, player) {
-                    console.log('pick up Fish');
-                    this.player.heal(30);
-                    this.player.eat(30);
-                    this.heart.update();
-                    Regeneration.update(this)
-                    fish.destroy();
-                    fishPickUp.active = false;
-                }, null, this);
-
-                this.tweens.add({
-                    targets: [fish],
-                    duration: 300,
-                    y: {from: fish.y, to: fish.y - 40},
-                    yoyo: true,
-                    repeat: -1
-                });
-            }
         }
         bullet.hit = true;
 
@@ -284,7 +252,6 @@ export default class Game extends Phaser.Scene {
 
     gameOver() {
         this.physics.pause();
-        // game.scene.pause('GameScene');
 
         var gameOver = this.add.text(this.player.get().x - 500, this.player.get().y - 100, 'YOU DIED', {
             fontSize: '210px',
