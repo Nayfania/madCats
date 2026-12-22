@@ -8,7 +8,6 @@ export default class UpgradeScene extends Phaser.Scene {
 
     preload() {
         this.load.scenePlugin('rexuiplugin', '/dist/rexuiplugin.js', 'rexUI', 'rexUI');
-        this.plugins.get('rexscripttagloaderplugin').addToScene(this);
     }
 
     create() {

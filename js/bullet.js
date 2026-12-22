@@ -1,3 +1,4 @@
+import Crit from './achieves/crit.js';
 import Game from './gameScene.js';
 
 export default class Bullet extends Phaser.GameObjects.Image {

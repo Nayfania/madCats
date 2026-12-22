@@ -1,4 +1,4 @@
-class HealthBar extends Phaser.GameObjects.Graphics {
+export default class HealthBar extends Phaser.GameObjects.Graphics {
 
     constructor(scene, gameObject) {
         super(scene);

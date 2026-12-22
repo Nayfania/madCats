@@ -1,4 +1,7 @@
-class KnockBack {
+import Player from '../player.js';
+import SkillManager from '../skillManager.js';
+
+export default class KnockBack {
     static completed = false;
     static activated = false;
 
@@ -18,7 +21,7 @@ class KnockBack {
         this.icon = this.scene.add.image(game.config.width / 2 + 100, game.config.height - 400, 'knockback')
             .setInteractive();
 
-        if (HealLvlUp.activated) {
+        if (KnockBack.activated) {
             this.icon.preFX.addGlow(0x0DEF98FF);
         }
     }

@@ -1,4 +1,4 @@
-class Tooltip {
+export default class Tooltip {
 
     constructor(scene) {
 

@@ -1,4 +1,4 @@
-class CritPower {
+export default class CritPower {
     static completed = false;
     static count = 0;
     static activated = false;

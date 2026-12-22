@@ -1,27 +1,19 @@
+import Tooltip from './lib/tooltips.js';
+import Crit from './achieves/crit.js';
+import CritPower from './achieves/critPower.js';
+import KnockBack from './achieves/knockBack.js';
+import Regeneration from './achieves/regeneration.js';
+import HealLvlUp from './achieves/healLvlUp.js';
+import Reborn from './achieves/reborn.js';
+
 export default class Village extends Phaser.Scene {
     constructor() {
         super({
-            key: 'VillageScene',
-            pack: {
-                files: [{
-                    type: 'plugin',
-                    key: 'rexscripttagloaderplugin',
-                    url: '/dist/rexscripttagloaderplugin.js',
-                    start: true
-                }]
-            }
+            key: 'VillageScene'
         });
     }
 
     preload() {
-        this.plugins.get('rexscripttagloaderplugin').addToScene(this);
-        this.load.rexScriptTag('js/lib/tooltips.js');
-        this.load.rexScriptTag('js/achieves/crit.js');
-        this.load.rexScriptTag('js/achieves/critPower.js');
-        this.load.rexScriptTag('js/achieves/knockBack.js');
-        this.load.rexScriptTag('js/achieves/regeneration.js');
-        this.load.rexScriptTag('js/achieves/healLvlUp.js');
-        this.load.rexScriptTag('js/achieves/reborn.js');
         this.load.image('crit', 'img/achieves/crit.png');
         this.load.image('regen', 'img/achieves/regen.png');
         this.load.image('healLvlUp', 'img/achieves/healLvlUp.png');

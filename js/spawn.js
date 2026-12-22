@@ -1,4 +1,6 @@
-class Spawn {
+import HealthBar from './health-bar-plugin/HealthBar.js';
+
+export default class Spawn {
     scene;
     player;
     enemies;

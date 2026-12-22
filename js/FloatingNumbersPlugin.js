@@ -1,4 +1,4 @@
-class FloatingNumbersPlugin {
+export default class FloatingNumbersPlugin {
 
     constructor(scene, pluginManager) {
 

@@ -1,4 +1,6 @@
-class Regeneration {
+import Player from '../player.js';
+
+export default class Regeneration {
     static completed = false;
     static activated = false;
 

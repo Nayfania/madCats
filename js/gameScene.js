@@ -1,3 +1,9 @@
+import Background from './background.js';
+import Spawn from './spawn.js';
+import Enemy from './enemy.js';
+import Crit from './achieves/crit.js';
+import KnockBack from './achieves/knockBack.js';
+import Regeneration from './achieves/regeneration.js';
 import Bullet from './bullet.js';
 import Reborn from './achieves/reborn.js';
 import Butterflies from './game/Butterflies.js';
@@ -13,37 +19,11 @@ export default class Game extends Phaser.Scene {
 
     constructor() {
         super({
-            key: 'GameScene',
-            pack: {
-                files: [{
-                    type: 'plugin',
-                    key: 'rexscripttagloaderplugin',
-                    url: '/dist/rexscripttagloaderplugin.js',
-                    start: true
-                }]
-            }
+            key: 'GameScene'
         });
     }
 
     preload() {
-        this.plugins.get('rexscripttagloaderplugin').addToScene(this);
-
-        this.load.rexScriptTag('js/health-bar-plugin/HealthBar.js');
-        this.load.rexScriptTag('js/FloatingNumbersPlugin.js');
-        this.load.rexScriptTag('js/bullet.js');
-        this.load.rexScriptTag('js/player.js');
-        this.load.rexScriptTag('js/background.js');
-        this.load.rexScriptTag('js/spawn.js');
-        this.load.rexScriptTag('js/skillManager.js');
-        this.load.rexScriptTag('js/heart.js');
-        this.load.rexScriptTag('js/achieves/crit.js');
-        this.load.rexScriptTag('js/achieves/knockBack.js');
-        this.load.rexScriptTag('js/achieves/regeneration.js');
-        this.load.rexScriptTag('js/achieves/healLvlUp.js');
-        this.load.rexScriptTag('js/achieves/reborn.js');
-        this.load.rexScriptTag('js/game/Butterflies.js');
-        this.load.rexScriptTag('js/enemy.js');
-
         this.load.scenePlugin('rexuiplugin', '/dist/rexuiplugin.js', 'rexUI', 'rexUI');
 
         this.load.spritesheet('player', 'img/cat.png', {frameWidth: 117, frameHeight: 147});

@@ -1,4 +1,4 @@
-class Enemy {
+export default class Enemy {
     constructor(scene, enemy) {
         this.scene = scene;
         this.enemy = enemy;
