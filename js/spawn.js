@@ -74,7 +74,7 @@ export default class Spawn {
             this.spawnNumber++;
         }
 
-        this.wave.text = 'Wave: ' + (this.spawnNumber + 1);
+        this.wave.text = 'Wave: ' + Math.min(this.spawnNumber + 1, this.spawns.length);
         this.enemiesCount();
 
         return this.enemies;
