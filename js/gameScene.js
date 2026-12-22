@@ -15,6 +15,8 @@ export default class Game extends Phaser.Scene {
     enemies;
     timeline;
     heart;
+    invulnerableUntil = 0;
+    static invulnerabilityTime = 1000; // мс без повторного урона после столкновения
     static battleGround = {width: 1280 * 2, height: 1024 * 2};
 
     constructor() {
@@ -167,6 +169,10 @@ export default class Game extends Phaser.Scene {
     }
 
     damagePlayerByEnemy(player, enemy) {
+        if (this.time.now < this.invulnerableUntil) {
+            return;
+        }
+        this.invulnerableUntil = this.time.now + Game.invulnerabilityTime;
 
         this.enemies.children.each(function (enemy) {
             let x = enemy.x <= this.player.get().x ? enemy.x - 10 : enemy.x + 10;
@@ -180,13 +186,11 @@ export default class Game extends Phaser.Scene {
             }, args: [this]
         });
 
-        if (this.spawn.movable) {
-            if (!this.player.isEvaded()) {
-                this.damagePlayer(enemy.damage);
-            }
-        }
-
         this.spawn.movable = false;
+
+        if (!this.player.isEvaded()) {
+            this.damagePlayer(enemy.damage);
+        }
 
         // console.log('damagePlayer');
     }
