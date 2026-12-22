@@ -1,4 +1,9 @@
+import Crit from './achieves/crit.js';
+import CritPower from './achieves/critPower.js';
 import KnockBack from './achieves/knockBack.js';
+import Regeneration from './achieves/regeneration.js';
+import HealLvlUp from './achieves/healLvlUp.js';
+import Reborn from './achieves/reborn.js';
 import Player from './player.js';
 
 export default class Menu extends Phaser.Scene {
@@ -42,6 +47,11 @@ export default class Menu extends Phaser.Scene {
 
         this.load.image('fatty', 'img/icons/fatty.png');
         this.load.image('strong_paw', 'img/icons/strong_paw.png');
+        this.load.image('crit', 'img/achieves/crit.png');
+        this.load.image('knockback', 'img/achieves/knockback.png');
+        this.load.image('regen', 'img/achieves/regen.png');
+        this.load.image('healLvlUp', 'img/achieves/healLvlUp.png');
+        this.load.image('reborn', 'img/achieves/reborn.png');
     }
 
     create() {
@@ -89,6 +99,7 @@ export default class Menu extends Phaser.Scene {
         });
 
         this.addStartButton();
+        this.updateCollection();
     }
 
     updatePoints() {
@@ -104,6 +115,48 @@ export default class Menu extends Phaser.Scene {
         this.agility.text = Player.agility;
         this.vitality.text = Player.vitality;
         this.dexterity.text = Player.dexterity;
+        this.updateCollection();
+    }
+
+    updateCollection() {
+        if (this.collection) {
+            this.collection.destroy();
+        }
+        this.collection = this.add.container(this.sys.game.canvas.width / 2, 0);
+
+        // lvl у навыка увеличивается после выбора, поэтому выученный уровень на 1 меньше
+        const skills = Player.skills.map(skill => ({icon: skill.icon, label: `${skill.title} ${skill.lvl - 1}`}));
+        const achievements = [
+            [Crit, 'crit', 'Crit'],
+            [CritPower, 'crit', 'Crit Power'],
+            [KnockBack, 'knockback', 'Knock Back'],
+            [Regeneration, 'regen', 'Regeneration'],
+            [HealLvlUp, 'healLvlUp', 'Heal Lvl Up'],
+            [Reborn, 'reborn', 'Reborn'],
+        ]
+            .filter(([achievement]) => achievement.activated)
+            .map(([, icon, label]) => ({icon, label}));
+
+        this.addIconRow(670, 'SKILLS', skills);
+        this.addIconRow(760, 'ACHIEVEMENTS', achievements);
+    }
+
+    addIconRow(y, title, items) {
+        const step = 100;
+        const startX = -(items.length - 1) * step / 2;
+        const style = {fontSize: '14px', fill: '#000000'};
+
+        this.collection.add(this.add.text(0, y - 35, title, {...style, fontSize: '18px'}).setOrigin(0.5));
+
+        if (items.length === 0) {
+            this.collection.add(this.add.text(0, y, 'none yet', style).setOrigin(0.5));
+        }
+
+        items.forEach(({icon, label}, index) => {
+            const x = startX + index * step;
+            this.collection.add(this.add.image(x, y, icon));
+            this.collection.add(this.add.text(x, y + 35, label, style).setOrigin(0.5));
+        });
     }
 
     switchScene() {

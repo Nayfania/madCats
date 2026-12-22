@@ -73,7 +73,7 @@ export default class Crit {
             this.icon.preFX.addGlow(0x0DEF98FF);
             SkillManager.addSkill('CRIT', 'Crit', '+5% Crit Chance', function (scene) {
                 Player.critChance += 5;
-            });
+            }, 'crit');
         }
     }
 }
