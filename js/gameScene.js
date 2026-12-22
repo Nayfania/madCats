@@ -161,18 +161,19 @@ export default class Game extends Phaser.Scene {
     }
 
     spawnButterFlies() {
-        const butterflies = new Butterflies(this);
+        this.butterflies = new Butterflies(this);
         this.time.addEvent({
             delay: 5000,
             callbackScope: this,
             loop: true,
             callback: function () {
-                butterflies.spawn();
+                this.butterflies.spawn();
             }
         });
     }
 
     update(time, delta) {
+        this.butterflies.update(delta);
         this.player.update(time, delta);
         this.player.get().setVelocity(0);
 

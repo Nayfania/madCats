@@ -10,6 +10,8 @@ export default class Player {
     static muzzleDistance = 35; // от центра кота до точки выстрела
     static minAttackDelay = 100; // мс, нижний предел паузы между выстрелами
 
+    static boost = {exp: 1, damage: 1, fireRate: 1, speed: 1}; // временные эффекты бабочек
+
     static level = 1;
     static expPercent = 100;
     static coins = 0;
@@ -139,7 +141,7 @@ export default class Player {
     }
 
     static damage() {
-        let damage = Player.baseDamage + (Player.reborn ? Player.strength * 3 : Player.strength * 2);
+        let damage = (Player.baseDamage + (Player.reborn ? Player.strength * 3 : Player.strength * 2)) * Player.boost.damage;
 
         if (Player.critChance > 0 && (Math.random() * 100) <= Player.critChance) {
             Player.isCrit = true;
@@ -179,12 +181,12 @@ export default class Player {
     }
 
     static speed = function () {
-        let speed = Player.baseSpeed + (Player.agility * 10);
+        let speed = (Player.baseSpeed + (Player.agility * 10)) * Player.boost.speed;
         return Player.overate ? speed / 2 : speed;
     }
 
     static attackSpeed = function () {
-        return Player.baseAttackSpeed - (Player.dexterity * 10);
+        return (Player.baseAttackSpeed - (Player.dexterity * 10)) / Player.boost.fireRate;
     }
 
     create() {
@@ -349,8 +351,8 @@ export default class Player {
     }
 
     addExp(experience) {
-        console.log('Got experience: ' + (experience * Player.expPercent) / 100)
-        this.expBar.gainExp((experience * Player.expPercent) / 100);
+        console.log('Got experience: ' + (experience * Player.expPercent * Player.boost.exp) / 100)
+        this.expBar.gainExp((experience * Player.expPercent * Player.boost.exp) / 100);
     }
 
     animateLvlUp() {
