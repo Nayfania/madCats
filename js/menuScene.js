@@ -137,8 +137,10 @@ export default class Menu extends Phaser.Scene {
             .filter(([achievement]) => achievement.activated)
             .map(([, icon, label]) => ({icon, label}));
 
-        this.addIconRow(670, 'SKILLS', skills);
-        this.addIconRow(760, 'ACHIEVEMENTS', achievements);
+        // пустые разделы не показываем, следующий ряд встаёт на освободившееся место
+        [['SKILLS', skills], ['ACHIEVEMENTS', achievements]]
+            .filter(([, items]) => items.length > 0)
+            .forEach(([title, items], row) => this.addIconRow(670 + row * 90, title, items));
     }
 
     addIconRow(y, title, items) {
@@ -147,10 +149,6 @@ export default class Menu extends Phaser.Scene {
         const style = {fontSize: '14px', fill: '#000000'};
 
         this.collection.add(this.add.text(0, y - 35, title, {...style, fontSize: '18px'}).setOrigin(0.5));
-
-        if (items.length === 0) {
-            this.collection.add(this.add.text(0, y, 'none yet', style).setOrigin(0.5));
-        }
 
         items.forEach(({icon, label}, index) => {
             const x = startX + index * step;
