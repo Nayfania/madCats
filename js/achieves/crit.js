@@ -1,4 +1,7 @@
-class Crit {
+import Player from '../player.js';
+import SkillManager from '../skillManager.js';
+
+export default class Crit {
     static completed = false;
     static count = 0;
     static activated = false;

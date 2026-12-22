@@ -1,3 +1,4 @@
+import KnockBack from './achieves/knockBack.js';
 import Player from './player.js';
 
 export default class Menu extends Phaser.Scene {
@@ -18,23 +19,12 @@ export default class Menu extends Phaser.Scene {
 
     constructor() {
         super({
-            key: 'MenuScene',
-            pack: {
-                files: [{
-                    type: 'plugin',
-                    key: 'rexscripttagloaderplugin',
-                    url: '/dist/rexscripttagloaderplugin.js',
-                    start: true
-                }]
-            }
+            key: 'MenuScene'
         });
     }
 
     preload() {
         this.load.scenePlugin('rexuiplugin', '/dist/rexuiplugin.js', 'rexUI', 'rexUI');
-        this.plugins.get('rexscripttagloaderplugin').addToScene(this);
-
-        this.load.rexScriptTag('js/player.js');
 
         this.load.spritesheet('player', 'img/cat.png', {frameWidth: 117, frameHeight: 147});
         this.load.spritesheet('player2', 'img/cat2.png', {frameWidth: 117, frameHeight: 147});
