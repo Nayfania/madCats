@@ -23,10 +23,11 @@ export default class Village extends Phaser.Scene {
         this.load.image('play', 'img/reborn.jpg');
     }
 
-    create() {
+    create(data) {
         console.log(this.scene.key);
 
-        this.switchScene();
+        this.addExit(data);
+        this.addAchievementPoints();
 
         this.tt = new Tooltip(this);
 
@@ -41,35 +42,47 @@ export default class Village extends Phaser.Scene {
         this.addPerk(new Reborn(this));
     }
 
-    switchScene() {
-        this.add.image(this.sys.game.config.width / 2, this.sys.game.config.height - 100, 'play')
-            .setInteractive()
-            .on('pointerdown', function () {
-            this.switch('GameScene', 'VillageScene');
-        }, this);
+    // деревню открывают либо из меню, либо после смерти: выход из неё разный
+    addExit(data) {
+        const fromMenu = data.fromMenu === true;
+        data.fromMenu = false; // Phaser сохраняет data между запусками сцены
 
-        this.events.on('sleep', () => {
-            console.log('VillageScene slept');
-        });
-
-        this.events.on('wake', (e) => {
-            console.log('VillageScene wake');
-        });
+        if (fromMenu) {
+            const back = this.add.text(this.scale.width - 20, 20, '< BACK TO MENU', {
+                fontSize: '32px',
+                fill: '#f00',
+                stroke: '#fff',
+                strokeThickness: 5
+            }).setOrigin(1, 0).setInteractive({useHandCursor: true});
+            back.on('pointerdown', () => this.leave('MenuScene'));
+        } else {
+            // начинает новую игру
+            this.add.image(this.sys.game.config.width / 2, this.sys.game.config.height - 100, 'play')
+                .setInteractive()
+                .on('pointerdown', () => this.leave('GameScene', 'VillageScene'));
+        }
     }
 
-    switch(to, data) {
-        const sceneA = game.scene.getScene('VillageScene');
-        const sceneB = game.scene.getScene(to);
-
-        if (sceneA && sceneB && sceneA !== sceneB) {
-            this.scene.sleep('VillageScene');
-
-            if (this.scene.isSleeping(to)) {
-                this.scene.wake(to, data);
-            } else {
-                this.scene.start(to, data);
-            }
+    // сцену останавливаем, чтобы при следующем входе замки и счётчик строились заново
+    leave(to, data) {
+        if (this.scene.isSleeping(to)) {
+            this.scene.wake(to, data);
+        } else {
+            this.scene.start(to, data);
         }
+        this.scene.stop();
+    }
+
+    addAchievementPoints() {
+        const achievements = [Crit, CritPower, KnockBack, Regeneration, HealLvlUp, Reborn];
+        const points = achievements.filter(achievement => achievement.completed).length;
+
+        this.add.text(20, 20, 'Achievement points: ' + points + ' / ' + achievements.length, {
+            fontSize: '32px',
+            fill: '#000000',
+            stroke: '#fff',
+            strokeThickness: 5
+        });
     }
 
     addPerk(perk) {

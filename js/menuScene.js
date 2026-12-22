@@ -102,6 +102,7 @@ export default class Menu extends Phaser.Scene {
         });
 
         this.addStartButton();
+        this.addVillageButton();
         this.updateCollection();
     }
 
@@ -275,6 +276,20 @@ export default class Menu extends Phaser.Scene {
     updatePaws() {
         this.paws.forEach(function (paw) {
             paw.visible = Player.coins > 0;
+        });
+    }
+
+    addVillageButton() {
+        const button = this.add.text(this.sys.game.canvas.width - 20, 20, 'VILLAGE >', {
+            fontSize: '32px',
+            fill: '#f00',
+            stroke: '#fff',
+            strokeThickness: 5
+        }).setOrigin(1, 0).setInteractive({useHandCursor: true});
+
+        button.on('pointerdown', () => {
+            this.scene.sleep();
+            this.scene.run('VillageScene', {fromMenu: true});
         });
     }
 
