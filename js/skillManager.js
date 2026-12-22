@@ -62,12 +62,13 @@ export default class SkillManager {
         this.scene = scene;
     }
 
-    static addSkill(name, title, description, apply, lvl = 1, maxLVL = 5) {
+    static addSkill(name, title, description, apply, icon, lvl = 1, maxLVL = 5) {
         SkillManager.skills.push({
             name: name,
             title: title,
             description: description,
             apply: apply,
+            icon: icon,
             lvl: lvl,
             maxLVL: maxLVL,
         });

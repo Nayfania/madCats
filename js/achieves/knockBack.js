@@ -63,7 +63,7 @@ export default class KnockBack {
             this.icon.preFX.addGlow(0x0DEF98FF);
             SkillManager.addSkill('KNOCK_BACK', 'Knock Back', '+10% Chance to Knock Back', function (scene) {
                 Player.knockBackChance += 10;
-            });
+            }, 'knockback');
         }
     }
 }
