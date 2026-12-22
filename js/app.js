@@ -9,8 +9,7 @@ window.game = new Phaser.Game({
     battleGround: {width: 1280 * 2, height: 1024 * 2},
     type: Phaser.AUTO,
     scale: {
-        mode: Phaser.Scale.FIT, // Игра растянется под экран, сохраняя пропорции
-        autoCenter: Phaser.Scale.CENTER_BOTH, // Центрирование канваса на странице
+        mode: Phaser.Scale.RESIZE, // Канвас всегда совпадает с размером окна браузера
     },
     physics: {
         default: 'arcade',
