@@ -6,6 +6,10 @@ export default class Player {
     player;
     isRunning = false;
 
+    static bulletSpeed = 1400; // px/с
+    static muzzleDistance = 35; // от центра кота до точки выстрела
+    static minAttackDelay = 100; // мс, нижний предел паузы между выстрелами
+
     static level = 1;
     static expPercent = 100;
     static coins = 0;
@@ -44,14 +48,13 @@ export default class Player {
         this.scene = scene.scene;
         this.heart = heart;
 
-        this.attackSpeed = 1000; // Пауза между атаками в миллисекундах (1 секунда)
         this.lastAttackTime = 0;
         this.attackRange = 400;  // Радиус, в котором игрок "видит" врагов
     }
 
     update(time, delta) {
         // Проверяем, пришло ли время атаковать
-        if (time > this.lastAttackTime + this.attackSpeed) {
+        if (time > this.lastAttackTime + Math.max(Player.minAttackDelay, Player.attackSpeed())) {
 
             const target = this.getClosestEnemy();
             if (target) {
@@ -85,27 +88,35 @@ export default class Player {
         if (bullet) {
             bullet.setActive(true).setVisible(true);
 
-            // 3. Важнейшая часть: сброс физического тела в текущую позицию игрока
-            // Это гарантирует, что старая скорость занулена, а новая применится правильно
-            bullet.body.reset(this.player.x, this.player.y);
-
             const angle = Phaser.Math.Angle.Between(this.player.x, this.player.y, target.x, target.y);
 
-            // Вектор скорости (сила 400-600 обычно норма для снаряда)
-            this.scene.physics.velocityFromRotation(angle, 500, bullet.body.velocity);
+            // Пуля вылетает из центра кота в сторону цели, поэтому траектория проходит через врага
+            const x = this.player.x + Math.cos(angle) * Player.muzzleDistance;
+            const y = this.player.y + Math.sin(angle) * Player.muzzleDistance;
 
-            bullet.rotation = Math.atan2(this.player.y - target.y, this.player.x - target.x);
-            if (this.player.flipX) {
-                bullet.setPosition(this.player.x + 50, this.player.y - 5);
-            } else {
-                bullet.setPosition(this.player.x - 55, this.player.y - 5);
-            }
+            // reset переносит пулю и её физическое тело в точку выстрела и обнуляет старую скорость
+            bullet.body.reset(x, y);
+            this.scene.physics.velocityFromRotation(angle, Player.bulletSpeed, bullet.body.velocity);
+            bullet.rotation = angle + Math.PI; // спрайт пули смотрит влево
+
+            this.muzzleFlash(x, y);
 
             bullet.body.setCollideWorldBounds(false); // Опционально: чтобы пуля не летела бесконечно
 
             bullet.damage = Player.damage();
             bullet.hit = false;
         }
+    }
+
+    muzzleFlash(x, y) {
+        const flash = this.scene.add.circle(x, y, 14, 0xffd45a).setDepth(20);
+        this.scene.tweens.add({
+            targets: flash,
+            scale: 0.2,
+            alpha: 0,
+            duration: 80,
+            onComplete: () => flash.destroy()
+        });
     }
 
     static addHealth(value) {
