@@ -118,6 +118,7 @@ export default class Menu extends Phaser.Scene {
         this.agility.text = Player.agility;
         this.vitality.text = Player.vitality;
         this.dexterity.text = Player.dexterity;
+        this.updateStartButton();
         this.updateCollection();
     }
 
@@ -277,8 +278,13 @@ export default class Menu extends Phaser.Scene {
         });
     }
 
+    updateStartButton() {
+        // игра спит, только если в меню вышли из неё по Esc
+        this.startButton.setText(this.scene.isSleeping('GameScene') ? '> CONTINUE <' : '> START GAME <');
+    }
+
     addStartButton() {
-        const startButton = this.add.text(this.sys.game.canvas.width / 2, 600, '> START GAME <', {
+        const startButton = this.add.text(this.sys.game.canvas.width / 2, 600, '', {
             fontSize: '32px',
             fill: '#f00',
             stroke: '#fff',
@@ -291,9 +297,12 @@ export default class Menu extends Phaser.Scene {
         startButton.on('pointerover', () => startButton.setStyle({ shadow: {stroke: false}}));
         startButton.on('pointerout', () => startButton.setStyle({ shadow: {stroke: true}}));
 
-        // Переход в игру при клике
+        // switch усыпляет меню и будит спящую игру, а при первом входе запускает её
         startButton.on('pointerdown', () => {
-            this.scene.start('GameScene'); // Переключаемся на игровую сцену
+            this.scene.switch('GameScene');
         });
+
+        this.startButton = startButton;
+        this.updateStartButton();
     }
 }
