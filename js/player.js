@@ -238,10 +238,6 @@ export default class Player {
         this.player.setCollideWorldBounds(true);
         this.player.setCircle(60);
 
-        this.scene.input.on('pointermove', (pointer) => {
-            this.player.flipX = this.player.x <= pointer.worldX;
-        });
-
         this.floatingNumbers = new FloatingNumbersPlugin(this.scene, Phaser.Plugins.BasePlugin);
 
         this.satietyIcon = this.scene.add.image(1800, 110, 'satiety', 1).setScrollFactor(0, 0);
@@ -387,6 +383,11 @@ export default class Player {
             this.player.setVelocity(Player.speed(), -Player.speed());
         } else if (right && down) { // Down and Right
             this.player.setVelocity(Player.speed(), Player.speed());
+        }
+
+        // Спрайт по умолчанию смотрит влево; при движении по вертикали сторона не меняется
+        if (this.player.body.velocity.x !== 0) {
+            this.player.flipX = this.player.body.velocity.x > 0;
         }
 
         if (this.player.body.velocity.x !== 0 || this.player.body.velocity.y !== 0) {
