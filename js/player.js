@@ -29,7 +29,7 @@ export default class Player {
 
     static baseDamage = 1;
     static baseSpeed = 100;
-    static baseAttackSpeed = 500; // ms
+    static baseAttackSpeed = 1000; // ms
 
     static critChance = 0; // %
     static isCrit = false;
@@ -262,7 +262,7 @@ export default class Player {
         Player.killed = 0;
         Player.baseDamage = 1;
         Player.baseSpeed = 100;
-        Player.baseAttackSpeed = 500;
+        Player.baseAttackSpeed = 1000;
         Player.level = 1;
     }
 
