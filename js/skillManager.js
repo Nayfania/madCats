@@ -30,7 +30,7 @@ export default class SkillManager {
         name: 'SPRY',
         title: 'Spry',
         description: '+30 Speed',
-        icon: 'fatty',
+        icon: 'spry',
         lvl: 1,
         maxLVL: 5,
         apply: function (scene) {
@@ -40,7 +40,7 @@ export default class SkillManager {
         name: 'SPEEDY',
         title: 'Speedy',
         description: '+20 Attack Speed',
-        icon: 'fatty',
+        icon: 'speedy',
         lvl: 1,
         maxLVL: 5,
         apply: function (scene) {
@@ -50,7 +50,7 @@ export default class SkillManager {
         name: 'GREEDY',
         title: 'Greedy',
         description: '+10% Exp gain',
-        icon: 'fatty',
+        icon: 'greedy',
         lvl: 1,
         maxLVL: 5,
         apply: function (scene) {

@@ -47,6 +47,9 @@ export default class Menu extends Phaser.Scene {
 
         this.load.image('fatty', 'img/icons/fatty.png');
         this.load.image('strong_paw', 'img/icons/strong_paw.png');
+        this.load.image('spry', 'img/icons/spry.png');
+        this.load.image('speedy', 'img/icons/speedy.png');
+        this.load.image('greedy', 'img/icons/greedy.png');
         this.load.image('crit', 'img/achieves/crit.png');
         this.load.image('knockback', 'img/achieves/knockback.png');
         this.load.image('regen', 'img/achieves/regen.png');
